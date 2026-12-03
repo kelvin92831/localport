@@ -3,16 +3,57 @@
 Inspect listening TCP ports and request process shutdown from your terminal.
 Requires Python 3.10 or later and has no third-party runtime Python dependencies.
 
-From a checkout, install with `python -m pip install .` or run directly with
-`python -m localport`.
+## How to use
+
+Install from a cloned repository with Python 3.10 or later:
 
 ```sh
-localport list
-localport check 3000
-localport stop 3000
-localport stop --pid 12345 --dry-run
-localport stop 3000 --yes --json
+python -m pip install .
 ```
+
+On Windows, use `py -m pip install .` if `python` is not on your PATH. You can
+also run from the repository without installing by replacing `localport` in the
+examples below with `python -m localport` (or `py -m localport` on Windows).
+
+1. List the TCP ports currently listening on your machine:
+
+   ```sh
+   localport list
+   ```
+
+2. Check whether a specific port is in use and inspect its listener details:
+
+   ```sh
+   localport check 3000
+   ```
+
+3. Preview which processes would receive a shutdown request. This does not
+   stop anything:
+
+   ```sh
+   localport stop 3000 --dry-run
+   ```
+
+4. Stop a port's visible owner(s). Review the target and type `y` when prompted:
+
+   ```sh
+   localport stop 3000
+   ```
+
+   To target a process by PID instead of port, first identify the PID with
+   `localport list`, then run `localport stop --pid 12345`. A PID-based stop can
+   target a process even when it has no listening socket.
+
+5. For scripts, request machine-readable output. Non-interactive stop commands
+   must explicitly include `--yes`; use `--dry-run` first to preview:
+
+   ```sh
+   localport list --json
+   localport stop 3000 --dry-run --json
+   localport stop 3000 --yes --json
+   ```
+
+Use `localport --help` or `localport stop --help` to see all command options.
 
 `list` and `check` are read-only and run as a regular user. `check` reports
 visible TCP listeners at the time of the query. Port availability can change,
