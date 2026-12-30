@@ -1,5 +1,7 @@
 # localport
 
+[繁體中文](README.zh-TW.md) | English
+
 Inspect listening TCP ports and request process shutdown from your terminal.
 Requires Python 3.10 or later and has no third-party runtime Python dependencies.
 
